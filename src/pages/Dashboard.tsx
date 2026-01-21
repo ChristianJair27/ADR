@@ -1,7 +1,7 @@
-import React from 'react';
+
 import {
   TrendingUp,
-  TrendingDown,
+  
   Package,
   AlertTriangle,
   RefreshCw,
@@ -11,7 +11,7 @@ import {
   Calendar,
   Filter
 } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
 import { mockCategoriesStock, mockProducts, mockMovements } from '../data/mockData';
 import StatCard from '../components/dashboard/StatCard';
 import QuickActionCard from '../components/dashboard/QuickActionCard';
@@ -26,14 +26,9 @@ const Dashboard = () => {
   const averageStock = Math.round(totalStock / mockProducts.length);
   const lastMonthGrowth = 12.5; // Esto vendría de una API
   
-  const ultimoMovimiento = mockMovements[0] || { fecha: '-', tipo: '-', producto: '-', cantidad: 0 };
+ 
   
-  // Datos para gráficos
-  const stockByCategory = mockCategoriesStock.map(cat => ({
-    name: cat.name,
-    value: cat.stock,
-    color: getCategoryColor(cat.name)
-  }));
+ 
 
   const monthlyTrendData = [
     { month: 'Ene', stock: 1200, value: 45000 },
@@ -401,17 +396,5 @@ const Dashboard = () => {
   );
 };
 
-// Función auxiliar para colores de categorías
-const getCategoryColor = (category: string): string => {
-  const colors: Record<string, string> = {
-    'Electrónica': '#3B82F6',
-    'Ropa': '#10B981',
-    'Alimentos': '#F59E0B',
-    'Herramientas': '#8B5CF6',
-    'Muebles': '#EF4444',
-    'Deportes': '#06B6D4'
-  };
-  return colors[category] || '#6B7280';
-};
 
 export default Dashboard;

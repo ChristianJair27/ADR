@@ -28,7 +28,7 @@ const ReportChart = () => {
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(171, 200, 14, 0.1)' }} />
           <Legend wrapperStyle={{ bottom: -10 }} />
           <Bar dataKey="stock" radius={[8, 8, 0, 0]} barSize={40}>
-            {mockCategoriesStock.map((entry, index) => (
+            {mockCategoriesStock.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Bar>

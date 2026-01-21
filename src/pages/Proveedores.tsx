@@ -1,29 +1,29 @@
 // src/pages/Proveedores.tsx
-import React, { useState, useMemo } from 'react';
+import  { useState, useMemo } from 'react';
 import {
   Search,
-  Filter,
+  
   Plus,
   Edit,
   Trash2,
   Eye,
   Phone,
-  Mail,
+  
   Star,
   Building,
   Truck,
-  Package,
+  
   DollarSign,
   Calendar,
   MoreVertical,
   CheckCircle,
-  AlertTriangle,
+  
   User,
-  MapPin,
+  
   Shield,
   RefreshCw,
   Download,
-  ChevronDown,
+ 
   MessageSquare
 } from 'lucide-react';
 import { mockProveedores } from '../data/mockData';
@@ -51,8 +51,8 @@ const Proveedores = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('todas');
   const [selectedRating, setSelectedRating] = useState('todas');
-  const [sortField, setSortField] = useState('nombre');
-  const [sortDirection, setSortDirection] = useState('asc');
+  const [sortField, ] = useState<keyof Proveedor>('nombre');
+  const [sortDirection, ] = useState<'asc' | 'desc'>('asc');
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedSupplier, setSelectedSupplier] = useState<Proveedor | null>(null);
   const [showSupplierModal, setShowSupplierModal] = useState(false);
@@ -67,8 +67,8 @@ const Proveedores = () => {
     const total = mockProveedores.length;
     const activos = mockProveedores.filter(p => p.productosActivos > 0).length;
     const promedioCalificacion = mockProveedores.reduce((sum, p) => sum + p.calificacion, 0) / total;
-    const primarios = mockProveedores.filter(p => p.tipoProveedor === 'primario').length;
-    const totalCompras = mockProveedores.reduce((sum, p) => sum + (p.totalCompras || 0), 0);
+    const primarios = mockProveedores.filter(p => (p as any).tipoProveedor === 'primario').length;
+    const totalCompras = mockProveedores.reduce((sum, p) => sum + ((p as any).totalCompras || 0), 0);
 
     return {
       total,
@@ -100,8 +100,8 @@ const Proveedores = () => {
         return matchesSearch && matchesCategory && matchesRating;
       })
       .sort((a, b) => {
-        let aValue = a[sortField as keyof Proveedor];
-        let bValue = b[sortField as keyof Proveedor];
+        let aValue: any = (a as Proveedor)[sortField];
+        let bValue: any = (b as Proveedor)[sortField];
         
         if (sortField === 'calificacion') {
           aValue = a.calificacion;
@@ -110,8 +110,8 @@ const Proveedores = () => {
           aValue = a.productosActivos;
           bValue = b.productosActivos;
         } else if (sortField === 'totalCompras') {
-          aValue = a.totalCompras || 0;
-          bValue = b.totalCompras || 0;
+          aValue = (a as any).totalCompras || 0;
+          bValue = (b as any).totalCompras || 0;
         }
         
         if (typeof aValue === 'string' && typeof bValue === 'string') {
@@ -136,9 +136,9 @@ const Proveedores = () => {
   );
 
   // Top proveedores por compras
-  const topProveedores = [...mockProveedores]
-    .sort((a, b) => (b.totalCompras || 0) - (a.totalCompras || 0))
-    .slice(0, 5);
+    const topProveedores = [...mockProveedores]
+      .sort((a, b) => ((b as any).totalCompras || 0) - ((a as any).totalCompras || 0))
+      .slice(0, 5);
 
   // Manejar clic en proveedor
   const handleViewSupplier = (proveedor: Proveedor) => {
@@ -354,7 +354,7 @@ const Proveedores = () => {
           </div>
           
           <div className="space-y-4">
-            {topProveedores.map((proveedor, index) => (
+            {topProveedores.map((proveedor, ) => (
               <div key={proveedor.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0">
@@ -370,7 +370,7 @@ const Proveedores = () => {
                 
                 <div className="text-right">
                   <p className="font-bold text-gray-900">
-                    ${(proveedor.totalCompras || 0).toLocaleString()}
+                    ${((proveedor as any).totalCompras || 0).toLocaleString()}
                   </p>
                   <div className="flex items-center justify-end gap-1 mt-1">
                     <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
@@ -435,9 +435,9 @@ const Proveedores = () => {
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">{proveedor.nombre}</div>
                           <div className="text-sm text-gray-500">
-                            <span className={`inline-block px-2 py-0.5 rounded-full text-xs ${getSupplierTypeColor(proveedor.tipoProveedor)}`}>
-                              {proveedor.tipoProveedor === 'primario' ? 'Primario' : 
-                               proveedor.tipoProveedor === 'secundario' ? 'Secundario' : 'Ocasional'}
+                            <span className={`inline-block px-2 py-0.5 rounded-full text-xs ${getSupplierTypeColor((proveedor as Proveedor).tipoProveedor)}`}>
+                              {(proveedor as Proveedor).tipoProveedor === 'primario' ? 'Primario' : 
+                               (proveedor as Proveedor).tipoProveedor === 'secundario' ? 'Secundario' : 'Ocasional'}
                             </span>
                           </div>
                         </div>
@@ -481,7 +481,7 @@ const Proveedores = () => {
                       <div className="text-sm text-gray-900">{proveedor.ultimaCompra}</div>
                       <div className="text-xs text-gray-500">
                         <DollarSign className="w-3 h-3 inline mr-1" />
-                        ${(proveedor.totalCompras || 0).toLocaleString()}
+                        ${((proveedor as any).totalCompras || 0).toLocaleString()}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">

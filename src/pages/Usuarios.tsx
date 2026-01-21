@@ -1,29 +1,22 @@
 // src/pages/Usuarios.tsx
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Search,
   Filter,
   Plus,
   Edit,
-  Trash2,
+  
   Eye,
   User,
   Shield,
-  CheckCircle,
-  XCircle,
+  
   MoreVertical,
   Download,
-  ChevronDown,
-  Mail,
-  Phone,
-  Calendar,
-  Key,
+  
   Users,
-  RefreshCw,
-  TrendingUp,
+  
   UserPlus,
-  Settings,
-  Bell
+  
 } from 'lucide-react';
 import { mockUsuarios } from '../data/mockData';
 
@@ -44,7 +37,7 @@ const Usuarios = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [rolFilter, setRolFilter] = useState('todos');
   const [estadoFilter, setEstadoFilter] = useState('todos');
-  const [selectedUser, setSelectedUser] = useState<Usuario | null>(null);
+  const [, setSelectedUser] = useState<Usuario | null>(null);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
 
@@ -274,8 +267,8 @@ const Usuarios = () => {
                   </div>
                 </div>
                 
-                {usuario.departamento && (
-                  <p className="text-sm text-gray-600 truncate">{usuario.departamento}</p>
+                {(usuario as Usuario).departamento && (
+                  <p className="text-sm text-gray-600 truncate">{(usuario as Usuario).departamento}</p>
                 )}
                 
                 <div className="flex items-center justify-between pt-3 border-t border-gray-100">

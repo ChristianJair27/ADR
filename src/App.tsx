@@ -15,15 +15,7 @@ const Proveedores = lazy(() => import('./pages/Proveedores'));
 const Usuarios = lazy(() => import('./pages/Usuarios'));
 const Configuracion = lazy(() => import('./pages/Configuracion'));
 
-// Componente de loading para Suspense
-const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-screen bg-gray-50">
-    <div className="text-center">
-      <LoadingSpinner size="lg" />
-      <p className="mt-4 text-gray-600">Cargando...</p>
-    </div>
-  </div>
-);
+
 
 // Layout principal para rutas protegidas
 const MainLayout = () => {

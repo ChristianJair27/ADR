@@ -7,8 +7,7 @@ import {
   Palette,
   LogOut,
   Key,
-  Eye,
-  EyeOff,
+  
   Globe,
   Moon,
   Sun,
@@ -24,7 +23,7 @@ const Configuracion = () => {
   const [darkMode, setDarkMode] = useState(false);
   const [notifications, setNotifications] = useState(true);
   const [twoFactor, setTwoFactor] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [, ] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [formData, setFormData] = useState({
@@ -462,7 +461,7 @@ const Configuracion = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(10px); }
           to { opacity: 1; transform: translateY(0); }

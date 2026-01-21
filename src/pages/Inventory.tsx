@@ -1,5 +1,5 @@
 // src/pages/Inventory.tsx
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import { 
   Search, 
   Filter, 
@@ -14,7 +14,7 @@ import {
   BarChart3,
   RefreshCw,
   ChevronDown,
-  Check,
+  
   X
 } from 'lucide-react';
 import { mockProducts } from '../data/mockData';

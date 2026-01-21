@@ -89,7 +89,7 @@ const Reportes = () => {
   const [timeRange, setTimeRange] = useState('anual');
   const [categoryFilter, setCategoryFilter] = useState('todas');
   const [viewMode, setViewMode] = useState('ventas');
-  const [isExporting, setIsExporting] = useState(false);
+  const [, setIsExporting] = useState(false);
 
   // Cálculos de métricas
   const metrics = useMemo(() => {
@@ -122,7 +122,7 @@ const Reportes = () => {
     window.print();
   };
 
-  const renderTooltipContent = (value: any, name: string, props: any) => {
+  const renderTooltipContent = (value: any, name: string, _p0: {}) => {
     if (name === 'ventas') return [`$${value.toLocaleString()}`, 'Ventas'];
     if (name === 'herramientas') return [`${value} unidades`, 'Herramientas'];
     if (name === 'clientes') return [`${value} clientes`, 'Clientes'];
@@ -409,7 +409,7 @@ const Reportes = () => {
                     fill="#8884d8"
                     dataKey="value"
                   >
-                    {toolsCategories.map((entry, index) => (
+                    {toolsCategories.map((_entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
