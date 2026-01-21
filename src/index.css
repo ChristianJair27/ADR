@@ -1,0 +1,93 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  --color-adr-primary: #1E40AF;
+  --color-adr-secondary: #10B981;
+  --color-adr-accent: #F59E0B;
+  --color-adr-dark: #1F2937;
+  --color-adr-light: #F9FAFB;
+  --color-adr-white: #FFFFFF;
+  --color-adr-gray: #6B7280;
+  --color-adr-black: #000000;
+  --color-adr-green: #ABC80E;
+
+  --font-montserrat: 'Montserrat', sans-serif;
+
+  --shadow-adr: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-adr-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+/*
+  Ahora, puedes usar las clases de Tailwind con los colores personalizados.
+  Por ejemplo: bg-adr-primary, text-adr-secondary, etc.
+*/
+
+@layer base {
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-montserrat);
+    background-color: var(--color-adr-white);
+    color: var(--color-adr-black);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-adr-primary text-white font-medium rounded-lg hover:bg-blue-700 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adr-primary 
+           transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-adr-secondary text-white font-medium rounded-lg hover:bg-emerald-600 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adr-secondary 
+           transition-colors duration-200;
+  }
+
+  .input-primary {
+    @apply block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm 
+           focus:outline-none focus:ring-2 focus:ring-adr-primary focus:border-transparent
+           placeholder:text-gray-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-adr border border-gray-100;
+  }
+
+  .table-container {
+    @apply overflow-hidden rounded-lg border border-gray-200 shadow-sm;
+  }
+
+  .table-header {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+
+  .table-row {
+    @apply hover:bg-gray-50 transition-colors duration-150;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-error {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 text-blue-800;
+  }
+}
